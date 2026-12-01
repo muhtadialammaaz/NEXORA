@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Bengali", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-primary: #1B5E3F;
+  --color-primary-dark: #13462E;
+  --color-accent: #E86A24;
+  --color-accent-dark: #CC5514;
+  --color-surface: #FFFFFF;
+  --color-canvas: #FAF8F4;
+  --color-border: #E2DDD3;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAF8F4;
+    color: #1A241E;
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 3px solid #E86A24;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle low-end-device-friendly approval feedback */
+@keyframes nexora-pop {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-nexora-pop {
+  animation: nexora-pop 0.2s ease-out;
+}
+
+/* Data Saver mode hides decorative gradients and heavy shadows */
+.data-saver * {
+  box-shadow: none !important;
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
